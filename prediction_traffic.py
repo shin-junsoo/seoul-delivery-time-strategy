@@ -1,12 +1,19 @@
-"""날짜별 24시간 교통 예측을 배송 시뮬레이션에 연결한다."""
+"""날짜별 24시간 교통 예측을 배송 시뮬레이션에 연결한다.
+
+예측은 scripts/10_train_prediction.py 가 학습 때 함께 저장한 계수 파일
+(prediction_interaction_coefficients_2023_24h.csv)로 계산한다. 선형 회귀의 예측은
+설계행렬 × 계수이므로 저장된 모델(pickle, 구당 약 40MB)을 불러온 결과와 같다
+(tests/test_prediction_connection.py 에서 대조). pickle 은 용량 때문에 저장소에 없다.
+"""
 import datetime as dt
+import itertools
 from functools import lru_cache
 from pathlib import Path
 
 import holidays
 import numpy as np
 import pandas as pd
-import statsmodels.api as sm
+from patsy import build_design_matrices, dmatrix
 
 from scripts.common import build_calendar, HOLIDAYS_ALL
 from sim_core import World
@@ -33,16 +40,32 @@ def calendar_features(date):
     return dict(dow=date.weekday(), month=date.month, **{k: flags[k] for k in ("hol", "pre_hol", "post_hol")})
 
 
-@lru_cache(maxsize=25)
-def load_model(gu):
-    return sm.load(PROC / "prediction_interaction_models_2023_24h" / f"{gu}_calendar_interaction.pickle")
+COEF_FILE = PROC / "prediction_interaction_coefficients_2023_24h.csv"
+MODEL = "calendar_interaction"
+# 학습 공식(scripts/10_train_prediction.py, manifest.json)의 우변과 같아야 한다.
+RHS = "C(h) * C(dow) + C(month) + hol + pre_hol + post_hol"
+
+
+@lru_cache(maxsize=1)
+def load_coefficients():
+    """(설계행렬 정보, 계수표[항 x 구]). 모든 범주 수준을 담은 기준표로 학습 때와 같은 열 구성을 만든다."""
+    ref = pd.DataFrame(list(itertools.product(range(1, 25), range(7), range(1, 13))),
+                       columns=["h", "dow", "month"]).assign(hol=0, pre_hol=0, post_hol=0)
+    info = dmatrix(RHS, ref).design_info
+    coef = pd.read_csv(COEF_FILE, encoding="utf-8-sig")
+    table = coef[coef["model"].eq(MODEL)].pivot(index="term", columns="gu", values="coefficient")
+    if set(table.index) != set(info.column_names) or table.isna().any().any():
+        raise ValueError("계수 파일의 항이 예측 공식과 맞지 않습니다. scripts/10_train_prediction.py --mode interaction --full-day 로 다시 만드세요.")
+    return info, table.loc[info.column_names]
 
 
 def predict_cost(date):
     flags = calendar_features(date)
     names = pd.read_csv(PROC / "gu_geo.csv", encoding="utf-8-sig")["구"].tolist()
     x = pd.DataFrame({"h": range(1, 25), **flags})
-    wide = pd.DataFrame([np.asarray(load_model(gu).predict(x)) for gu in names],
+    info, table = load_coefficients()
+    design = np.asarray(build_design_matrices([info], x)[0])
+    wide = pd.DataFrame((design @ table[names].to_numpy()).T,
                         index=pd.Index(names, name="gu"), columns=range(1, 25))
     if wide.shape != (25, 24) or not np.isfinite(wide.to_numpy()).all() or (wide <= 0).any().any():
         raise ValueError("예측 교통값에 결측 또는 0 이하 값이 있습니다.")
