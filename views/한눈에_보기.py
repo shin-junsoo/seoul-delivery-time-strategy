@@ -331,7 +331,7 @@ for col, cls, num, head, body in concl:
     col.markdown(f'<div class="concl{cls}"><b class="num">CONCLUSION {num}</b><b class="head">{head}</b><div class="concl-body">{body}</div></div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="concl-sim"><b class="num">CONCLUSION 05</b><span class="scenario-tag">가정 기반 시나리오</span>'
-    '<b class="head">순서는 거리 기준이면 충분하고, 추가 개선은 출발 시각에서</b>'
+    '<b class="head">출발 시각이 가장 큰 개선 여지</b>'
     f'구 방문 순서를 아무렇게나 정하면 최적보다 평균 {clusters["무작위순서"].mean():.1f}% 더 걸리지만, 거리가 짧게 이어지는 순서만 지켜도 그 차이는 거의 사라집니다. '
     f'교통을 반영해 순서를 더 다듬는 효과는 평균 {real["순서절감"].mean():.1f}%로 작은 반면, '
     f'6시 출발은 현실적 가정 {len(real)}개 조합 전부에서 9시 출발보다 하루 주행시간이 짧았고(평균 {real["s6"].mean():.1f}%), '
