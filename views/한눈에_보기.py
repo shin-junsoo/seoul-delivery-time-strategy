@@ -17,13 +17,21 @@ P = Path(__file__).resolve().parents[1] / "data" / "processed"
 MONTHS = [f"2023-{m:02d}" for m in range(1, 13)]
 
 
+NAMES = ["city_metrics", "city_curve", "daytype_curve", "priority", "regression_results", "regression_gu_results",
+         "cost_gu_hour", "grid_results", "repro_sim", "cluster_base"]
+
+
 @st.cache_data
-def load():
-    names = ["city_metrics", "city_curve", "daytype_curve", "priority", "regression_results", "regression_gu_results",
-             "cost_gu_hour", "grid_results", "repro_sim", "cluster_base"]
-    tables = [pd.read_csv(P / f"{name}.csv", encoding="utf-8-sig") for name in names]
+def _load(stamp_key):
+    tables = [pd.read_csv(P / f"{name}.csv", encoding="utf-8-sig") for name in NAMES]
     with (P / "stats.json").open(encoding="utf-8") as f:
         return *tables, json.load(f)
+
+
+def load():
+    """캐시 키에 파일 수정 시각·크기를 넣어, 데이터 파일이 바뀌면 다시 읽는다(코드가 같아도)."""
+    files = [P / f"{name}.csv" for name in NAMES] + [P / "stats.json"]
+    return _load(tuple((f.stat().st_mtime_ns, f.stat().st_size) for f in files))
 
 
 metrics, curve, daytype, priority, regression, reg_gu, cost_gu, grid, repro, clusters, stats = load()

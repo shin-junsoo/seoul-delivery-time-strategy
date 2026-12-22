@@ -26,14 +26,28 @@ st.set_page_config(page_title="서울 배송 시간대 전략", layout="wide")
 
 
 # ----------------------------------------------------------------- 데이터 로딩
+# 캐시 키에 파일의 수정 시각·크기를 넣는다. 함수 코드가 그대로여도 데이터 파일이 바뀌면
+# (예: Streamlit Cloud 가 GitHub 변경을 받아 앱을 갱신할 때) 이전 데이터를 캐시에서 꺼내지 않도록.
+def file_stamp(*paths):
+    return tuple((p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
+
+
 @st.cache_data
-def read(name):
+def _read(name, stamp_key):
     return pd.read_csv(P / name, encoding="utf-8-sig")
 
 
+def read(name):
+    return _read(name, file_stamp(P / name))
+
+
 @st.cache_data
-def stats():
+def _stats(stamp_key):
     return json.load(open(P / "stats.json", encoding="utf-8"))
+
+
+def stats():
+    return _stats(file_stamp(P / "stats.json"))
 
 
 @st.cache_data
@@ -41,8 +55,12 @@ def geojson():
     return json.load(open(ROOT / "data" / "raw" / "geo" / "seoul_gu_2013_simple.json", encoding="utf-8"))
 
 
-@st.cache_resource
 def world():
+    return _world(file_stamp(*(P / n for n in ("cost_gu_hour.csv", "road_km.csv", "vol_share.csv", "gu_geo.csv"))))
+
+
+@st.cache_resource
+def _world(stamp_key):
     c = read("cost_gu_hour.csv")
     wide = c[c["period"] == "2023"].pivot(index="gu", columns="h", values="cost")
     rk = pd.read_csv(P / "road_km.csv", index_col=0, encoding="utf-8-sig")
@@ -50,8 +68,13 @@ def world():
     return World(wide, rk, read("gu_geo.csv"), share)
 
 
-@st.cache_resource
 def model_world(date):
+    from prediction_traffic import COEF_FILE
+    return _model_world(date, file_stamp(COEF_FILE, P / "gu_geo.csv", P / "road_km.csv", P / "vol_share.csv"))
+
+
+@st.cache_resource
+def _model_world(date, stamp_key):
     return predicted_world(date)
 
 

@@ -46,9 +46,15 @@ MODEL = "calendar_interaction"
 RHS = "C(h) * C(dow) + C(month) + hol + pre_hol + post_hol"
 
 
-@lru_cache(maxsize=1)
 def load_coefficients():
-    """(설계행렬 정보, 계수표[항 x 구]). 모든 범주 수준을 담은 기준표로 학습 때와 같은 열 구성을 만든다."""
+    """(설계행렬 정보, 계수표[항 x 구]). 계수 파일이 바뀌면 다시 읽는다."""
+    stat = COEF_FILE.stat()
+    return _load_coefficients(stat.st_mtime_ns, stat.st_size)
+
+
+@lru_cache(maxsize=2)
+def _load_coefficients(_mtime, _size):
+    """모든 범주 수준을 담은 기준표로 학습 때와 같은 열 구성을 만든다."""
     ref = pd.DataFrame(list(itertools.product(range(1, 25), range(7), range(1, 13))),
                        columns=["h", "dow", "month"]).assign(hol=0, pre_hol=0, post_hol=0)
     info = dmatrix(RHS, ref).design_info
