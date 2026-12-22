@@ -52,6 +52,9 @@ sim_base = repro.set_index("period").loc["2023"]
 sim_months = repro[repro["period"].isin(MONTHS + ["2024-10"])]
 top_in = clusters[clusters["취약구포함"]]
 top_out = clusters[~clusters["취약구포함"]]
+# 순서 비교(기준 시나리오 375개 묶음 평균). 무작위순서·최악순서 = 최적 순서보다 더 걸리는 %, 순서절감 = 거리 최소 순서 대비 %
+dist_gap = 1 / (1 - clusters["순서절감"] / 100) - 1                      # 거리 최소 순서가 최적보다 더 걸리는 비율
+order_by_distance = ((1 - (1 + dist_gap) / (1 + clusters["무작위순서"] / 100)) * 100).mean()  # 아무 순서 -> 거리 최소 순서
 
 
 def span(h):
@@ -268,13 +271,18 @@ with st.container(border=True, key="overview_sim"):
         st.caption(f"막대: 기준 시나리오(구 4개·하루 80건·건당 3분). 세로선: 현실적 가정 {len(real)}개 조합의 범위 "
                    f"(6시 {real['s6'].min():+.0f}~{real['s6'].max():+.0f}%, 13시 {real['s13'].min():+.0f}~{real['s13'].max():+.0f}%).")
     with right:
-        st.markdown("**무엇이 더 효과적인가 (주행시간 단축 %, 현실적 가정 평균)**")
+        st.markdown("**무엇이 더 효과적인가 (하루 주행시간 단축 %, 기준 시나리오)**")
+        steps = ["① 순서를 거리 기준으로 정하기<br>(아무 순서 대비)", "② 교통 반영 순서 최적화<br>(①에 추가)", "③ 출발을 9시→6시로<br>(②에 추가)"]
+        effects = [order_by_distance, clusters["순서절감"].mean(), -clusters["s6"].mean()]
         fig = go.Figure(go.Bar(
-            y=["방문 순서 최적화", "6시로 출발 앞당기기"], x=[real["순서절감"].mean(), -real["s6"].mean()], orientation="h",
-            marker_color=["#95a5a6", "#27ae60"], text=[f"{real['순서절감'].mean():.1f}%", f"{-real['s6'].mean():.1f}%"],
-            textposition="outside", hovertemplate="%{y}<br>평균 %{x:.1f}% 단축<extra></extra>"))
-        fig.update_xaxes(title="단축 효과(%)", range=[0, -real["s6"].mean() * 1.3])
-        st.plotly_chart(chart_style(fig, 170), width="stretch", config=PLOT)
+            y=steps[::-1], x=effects[::-1], orientation="h", marker_color=["#27ae60", "#95a5a6", "#2980b9"],
+            text=[f"{v:.1f}%" for v in effects[::-1]], textposition="outside",
+            hovertemplate="%{y}<br>평균 %{x:.1f}% 단축<extra></extra>"))
+        fig.update_xaxes(title="단축 효과(%)", range=[0, max(effects) * 1.3])
+        st.plotly_chart(chart_style(fig, 210), width="stretch", config=PLOT)
+        st.caption(f"인접한 구 4개 묶음 {len(clusters)}개 평균. 순서는 중요하지만(아무 순서는 최적보다 평균 "
+                   f"{clusters['무작위순서'].mean():.1f}%, 최악 순서는 {clusters['최악순서'].mean():.1f}% 더 걸림) "
+                   "거리 기준으로 정하면 그 이득을 거의 다 얻습니다.")
         st.markdown(
             f'<div class="decision">인접한 구 4개 묶음 {len(clusters)}개를 모두 돌려 보면 <b>6시 출발은 {len(clusters)}개 전부에서 단축</b>됐습니다. '
             f'시간대 격차 상위 5개 구가 포함된 묶음은 평균 <b>{top_in["s6"].mean():.1f}%</b>, '
@@ -282,7 +290,8 @@ with st.container(border=True, key="overview_sim"):
             unsafe_allow_html=True)
     st.markdown(
         f'<div class="sim-note"><b>결론의 방향은 가정을 바꿔도 유지됩니다.</b> 하루 건수·정차시간·구 수를 {len(grid)}개 조합으로 바꿨을 때 '
-        f'현실적인 {len(real)}개 조합 전부에서 6시 출발이 9시보다 빨랐고, 방문 순서 최적화는 최대 {real["순서절감"].max():.1f}%에 그쳤습니다. '
+        f'현실적인 {len(real)}개 조합 전부에서 6시 출발이 9시보다 빨랐고, 교통 반영 순서 최적화(거리 기준 순서 대비)는 최대 {real["순서절감"].max():.1f}%에 그쳤습니다. '
+        f'아무 순서로 도는 손해는 구 수가 많을수록 커집니다(현실적 조합 평균 {real["무작위순서"].mean():.1f}%, 범위 {real["무작위순서"].min():.1f}~{real["무작위순서"].max():.1f}%). '
         f'2023년 12개월과 2024-10 교통으로 따로 계산해도 6시 출발 효과는 {sim_months["s6"].min():.1f}~{sim_months["s6"].max():.1f}%였습니다. '
         '<br>다만 분·% 값은 가정에 따라 달라지는 <b>참고치</b>이며 실제 배송 기록으로 검증되지 않았습니다. '
         '13시 출발의 불리함은 근무시간이 5~9시간일 때만 뚜렷합니다.</div>', unsafe_allow_html=True)
@@ -314,10 +323,11 @@ for col, cls, num, head, body in concl:
     col.markdown(f'<div class="concl{cls}"><b class="num">CONCLUSION {num}</b><b class="head">{head}</b><div class="concl-body">{body}</div></div>', unsafe_allow_html=True)
 st.markdown(
     '<div class="concl-sim"><b class="num">CONCLUSION 05</b><span class="scenario-tag">가정 기반 시나리오</span>'
-    '<b class="head">방문 순서보다 출발 시각이 중요하다</b>'
+    '<b class="head">순서는 거리 기준이면 충분하고, 추가 개선은 출발 시각에서</b>'
+    f'구 방문 순서를 아무렇게나 정하면 최적보다 평균 {clusters["무작위순서"].mean():.1f}% 더 걸리지만, 거리가 짧게 이어지는 순서만 지켜도 그 차이는 거의 사라집니다. '
+    f'교통을 반영해 순서를 더 다듬는 효과는 평균 {real["순서절감"].mean():.1f}%로 작은 반면, '
     f'6시 출발은 현실적 가정 {len(real)}개 조합 전부에서 9시 출발보다 하루 주행시간이 짧았고(평균 {real["s6"].mean():.1f}%), '
     f'시간대 격차가 큰 구를 맡을수록 효과가 컸습니다(격차 상위 구 포함 묶음 {top_in["s6"].mean():.1f}% vs 미포함 {top_out["s6"].mean():.1f}%). '
-    f'교통을 반영한 방문 순서 최적화는 평균 {real["순서절감"].mean():.1f}%로 우선순위가 낮습니다. '
     '분·% 값은 가정에 따른 참고치이며 방향만 해석하세요(06 참고).</div>', unsafe_allow_html=True)
 
 st.write("")

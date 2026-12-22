@@ -35,8 +35,11 @@ def cluster_metrics(w, subs, n_total, s):
         e = w.evaluate(S, n_total, s, 9.0)
         b1, o1 = e["drive"][e["ib"]], e["drive"][e["io"]]
         sc = w.start_curve(S, n_total, s, [6, 13])
+        # 순서절감: 거리 최소 순서 대비 교통 반영 최적 순서의 절감(%)
+        # 무작위순서/최악순서: 모든 순서의 평균 / 가장 나쁜 순서가 최적 순서보다 더 걸리는 정도(%)
         rows.append(dict(구="·".join(S), 순서절감=(1 - o1 / b1) * 100, s6=(sc.loc[0, "주행분"] / o1 - 1) * 100,
-                         s13=(sc.loc[1, "주행분"] / o1 - 1) * 100, 주행분=o1, 종료=e["finish"][e["io"]]))
+                         s13=(sc.loc[1, "주행분"] / o1 - 1) * 100, 주행분=o1, 종료=e["finish"][e["io"]],
+                         무작위순서=(float(np.mean(e["drive"])) / o1 - 1) * 100, 최악순서=(e["drive"][e["iw"]] / o1 - 1) * 100))
     return pd.DataFrame(rows)
 
 
@@ -50,7 +53,8 @@ if __name__ == "__main__":
             for s in (1, 2, 3, 5):
                 m = cluster_metrics(w, subs, N, s)
                 rows.append(dict(K=K, N=N, s=s, 묶음수=len(subs), 순서절감=m["순서절감"].mean(), 최대=m["순서절감"].max(),
-                                 s6=m["s6"].mean(), s13=m["s13"].mean(), 주행분=m["주행분"].mean(), 종료=m["종료"].mean()))
+                                 s6=m["s6"].mean(), s13=m["s13"].mean(), 주행분=m["주행분"].mean(), 종료=m["종료"].mean(),
+                                 무작위순서=m["무작위순서"].mean()))
         print("grid K", K, flush=True)
     g = pd.DataFrame(rows)
     g["근무h"] = g["종료"] - 9
@@ -73,6 +77,7 @@ if __name__ == "__main__":
     gap = pd.read_csv(PROC / "gap_by_gu.csv", encoding="utf-8-sig").set_index("gu")["2023"]
     top5 = set(gap.sort_values(ascending=False).head(5).index)
     m["취약구포함"] = m["구"].apply(lambda s: bool(top5 & set(s.split("·"))))
-    m.to_csv(PROC / "cluster_base.csv", index=False, encoding="utf-8-sig")
+    # 묶음 생성 순서는 실행마다 달라질 수 있어(set) 구 이름순으로 정렬해 저장한다
+    m.sort_values("구").to_csv(PROC / "cluster_base.csv", index=False, encoding="utf-8-sig")
     print("top5(업무격차):", sorted(top5))
     print(m.groupby("취약구포함")["순서절감"].agg(["mean", "size"]).round(2))
