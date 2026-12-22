@@ -1,0 +1,722 @@
+{
+  "train_year": 2023,
+  "test_year": 2022,
+  "input_rows": 91250,
+  "common_test_rows": 91000,
+  "excluded_rows": 250,
+  "dates": 364,
+  "districts": 25,
+  "source_sha256": "f05b2853c6581307fd79f56339504fd110a9ec972e55560ff1bdc386dea4d7d5",
+  "artifacts": [
+    {
+      "gu": "강남구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\강남구_calendar.pickle",
+      "sha256": "6e2e3dd220fb80161d9a3ccb0c2b3b95def26f3ac4cb6eae974e54fd6ff53aa3",
+      "train_n": 3640
+    },
+    {
+      "gu": "강남구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\강남구_calendar_volume.pickle",
+      "sha256": "7d022a88e98b2c9d5126909c0e661fa19b3f2acebc06d5ba82d90f4c3ec65a7e",
+      "train_n": 3640
+    },
+    {
+      "gu": "강남구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\강남구_calendar.pickle",
+      "sha256": "6a7013b9bb1f3b2701506408c652465643c47e492e0e82b390cda23976d8ed5a",
+      "train_n": 3650
+    },
+    {
+      "gu": "강남구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\강남구_calendar_interaction.pickle",
+      "sha256": "2e27c85cc91c5bf81d126f80e4787f21ffdd03a083378396a84eb34c66951d72",
+      "train_n": 3650
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\강동구_calendar.pickle",
+      "sha256": "b58f37a92b5566d8cccb5a54a336d165249c87e93158090b5ad45519ab63cd11",
+      "train_n": 3640
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\강동구_calendar_volume.pickle",
+      "sha256": "dad2b92278909b371e9e5807b4e6b4bbf55dea6c00305a74ffb12a4313408833",
+      "train_n": 3640
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\강동구_calendar.pickle",
+      "sha256": "6f0242a3dce0f77d9b0bd78f5a14fa8f524f317f897f3ed01f0f52c2e4cd6b1a",
+      "train_n": 3650
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\강동구_calendar_interaction.pickle",
+      "sha256": "704a8fb8e8052f771c027dad198821cfaad1fe7ef36acc1926ae8f6c98336dbf",
+      "train_n": 3650
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\강북구_calendar.pickle",
+      "sha256": "fcb6f16beb4a3484336c6df0a41421e6d953117830009f34bff4e2b5dfc93855",
+      "train_n": 3640
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\강북구_calendar_volume.pickle",
+      "sha256": "fe739cf7d3ca33e3020eea8b0fb2d2369dd4beec1f09b1047392c44a274fc12b",
+      "train_n": 3640
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\강북구_calendar.pickle",
+      "sha256": "5d453b6e5fd56fa25af15dd304f06d9c783a97cbf27f15ce647c4199aae16138",
+      "train_n": 3650
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\강북구_calendar_interaction.pickle",
+      "sha256": "50a97e6d34899219ec0b8cebcd4f3e6cd4f277a7139e516b53b8ce25b3999412",
+      "train_n": 3650
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\강서구_calendar.pickle",
+      "sha256": "daea5d6b91acd2828130e8e2653f8f94f7438bc02f44fe82941734cbc286ae68",
+      "train_n": 3640
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\강서구_calendar_volume.pickle",
+      "sha256": "d74961aecb641c1bf2c0b55eb452b9454eb0642c0643ff760c312f5e41b24d8e",
+      "train_n": 3640
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\강서구_calendar.pickle",
+      "sha256": "cfb0d9317a2c09a8b565c81b048bdd33c472782fb2cf44e4a606ceca5f543122",
+      "train_n": 3650
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\강서구_calendar_interaction.pickle",
+      "sha256": "dc3f8ad36b5672b384639bfaa6a377cf45314075d489c3538ce4a47f0c76d2b4",
+      "train_n": 3650
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\관악구_calendar.pickle",
+      "sha256": "335483280b1db5b19c9403dd56866cdd8e06f38e5907700a95edce5f9ef20977",
+      "train_n": 3640
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\관악구_calendar_volume.pickle",
+      "sha256": "ddb0b40d0663f51f6e70eb51b7b4ce5b5081457185ad26cf0438ad1ee1e798b7",
+      "train_n": 3640
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\관악구_calendar.pickle",
+      "sha256": "cd1a6b283e042ee698dd461230b011b776548fbdb4bd413748ce643f52dbbb09",
+      "train_n": 3650
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\관악구_calendar_interaction.pickle",
+      "sha256": "9ccbb5b689f9f13ab348d36b25e2827b44ba90977f984da42eccd0e26b1bbaf7",
+      "train_n": 3650
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\광진구_calendar.pickle",
+      "sha256": "536b0414d69aa781e327a9ed1179c6aaaa851480de12a1436e07809e49130759",
+      "train_n": 3640
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\광진구_calendar_volume.pickle",
+      "sha256": "7c04a31f80b325ae6f37e1b4ab57a38df3cb6eb52715061374108e62c4caa43d",
+      "train_n": 3640
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\광진구_calendar.pickle",
+      "sha256": "90c7d92bdf0d2cefd23d15c1ce204958f752715075b9e68c1f86f0ac629811e9",
+      "train_n": 3650
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\광진구_calendar_interaction.pickle",
+      "sha256": "d1cad7993ee10955d358e59d3801f3164c8c0757648a4bac4e5ab369a62e1ea0",
+      "train_n": 3650
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\구로구_calendar.pickle",
+      "sha256": "b77b625de3a33629d6ca9ec299112723a0200221e5c208dc9b9f1c4fc180b76d",
+      "train_n": 3640
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\구로구_calendar_volume.pickle",
+      "sha256": "630ec66606a3423b1e63f5eb4d1ee2420a0df1ead5ce326f90a6dd782fd29cfc",
+      "train_n": 3640
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\구로구_calendar.pickle",
+      "sha256": "67ec255d12e4e2ac8552ebaa7209dbc8425c88d2bcb3145b9dd94d94e42d90e0",
+      "train_n": 3650
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\구로구_calendar_interaction.pickle",
+      "sha256": "44c89986cd6fc4802ada4b469ab9b0610d8c6c30d5da0f2e8c561f45b104cd70",
+      "train_n": 3650
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\금천구_calendar.pickle",
+      "sha256": "f590deb89177c96c81bcd6e9188212e72b7d3906d003cb03e332f070b6eab43d",
+      "train_n": 3640
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\금천구_calendar_volume.pickle",
+      "sha256": "6b153b4b6fb578f582686e1f783cb01fc27ead35bae30e4b6a2cf0a28c1d0679",
+      "train_n": 3640
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\금천구_calendar.pickle",
+      "sha256": "5e02d0b00723051475a85c7375270a4be7eb514383da22a5d6353dcc978018e0",
+      "train_n": 3650
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\금천구_calendar_interaction.pickle",
+      "sha256": "da6cfbd2558161aa6fe2766a0923235dce4fba0ef85f31786d2af472790faf7f",
+      "train_n": 3650
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\노원구_calendar.pickle",
+      "sha256": "578f83ad3982523159e5855b72ba339719c504cfc5f3dc5eae39f979357f4dce",
+      "train_n": 3640
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\노원구_calendar_volume.pickle",
+      "sha256": "0c9ac205635ed4eecb260ea0e259d6bf18985342c05592a4322958f8e727570b",
+      "train_n": 3640
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\노원구_calendar.pickle",
+      "sha256": "b791c0eabca23d69b76a83cd362b09e7eddf9e82e5d10d8e1e06a38a209a3eb2",
+      "train_n": 3650
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\노원구_calendar_interaction.pickle",
+      "sha256": "a20ffbd7febe5ac9c6ddebbe968769e76bf5d2b8f43805589e02555599a7609b",
+      "train_n": 3650
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\도봉구_calendar.pickle",
+      "sha256": "9bf463ed6535fff2e184f4d0277a5231eebc313dbb303a9c75686db11888058f",
+      "train_n": 3640
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\도봉구_calendar_volume.pickle",
+      "sha256": "7d38556b85b3e1ae1209a2cc3ee3f19e968386ed1890acbd79405db8ce4b870c",
+      "train_n": 3640
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\도봉구_calendar.pickle",
+      "sha256": "58675cee459d585fe639771b2dd9cdd69344b8ac12248c72b10b249756bb97c3",
+      "train_n": 3650
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\도봉구_calendar_interaction.pickle",
+      "sha256": "ed3094442499b593a27e0c326dc70af6e1389608afd62bc4c93b65de8b0423ed",
+      "train_n": 3650
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\동대문구_calendar.pickle",
+      "sha256": "e77aa5b365c9b779e734fda6f9373e9a8e23786a383ab98e48529cd6de0ed1a9",
+      "train_n": 3640
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\동대문구_calendar_volume.pickle",
+      "sha256": "d016998201ca255ff8c8c988ef122eff9c623cdb6f4c613f0d581ce14f304681",
+      "train_n": 3640
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\동대문구_calendar.pickle",
+      "sha256": "404d753e6a5bfa7b6fdb4be8d3f35640285f44273dfa062b38abf18623e2bc94",
+      "train_n": 3650
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\동대문구_calendar_interaction.pickle",
+      "sha256": "dbbec1d1f9db0f0b32cf11dd468971ecb796c85a13ef8790c3c28625dc2eb9cb",
+      "train_n": 3650
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\동작구_calendar.pickle",
+      "sha256": "ff1bcf4cf370179694bb13920869970f5de36c1ab3fb410ec0ce5d83780c6dbe",
+      "train_n": 3640
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\동작구_calendar_volume.pickle",
+      "sha256": "4801ff215b554366bda8a47089ba920e7f0463a1b2361a95576878b6a95c0c2d",
+      "train_n": 3640
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\동작구_calendar.pickle",
+      "sha256": "9768e47d955553d1fee96a663723520a6d1f789d56a25943a38fad55e1e1be90",
+      "train_n": 3650
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\동작구_calendar_interaction.pickle",
+      "sha256": "2ffa83280240b268dd73e23991abb04204dad7770c321a6d3ce2a8650162ffd2",
+      "train_n": 3650
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\마포구_calendar.pickle",
+      "sha256": "b7aeafe37dc1d80bde8394f37d3949e163c67bd65b9a45002a1ed2abf29e4c38",
+      "train_n": 3640
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\마포구_calendar_volume.pickle",
+      "sha256": "2edd87b1879e898e4bb32b4bc33529ec51ae887a6e0bd60a0896be73d49bca8d",
+      "train_n": 3640
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\마포구_calendar.pickle",
+      "sha256": "f04c81da07839adc82cb7e7ea3a450c166aaedf220ac87ff3262f5bd963b2864",
+      "train_n": 3650
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\마포구_calendar_interaction.pickle",
+      "sha256": "a992134cedbd503dff0e3d1c7d1d45a72d308073d3eebb88499ec6429e07ecb1",
+      "train_n": 3650
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\서대문구_calendar.pickle",
+      "sha256": "5aedd4cb7334074d78db2687b51282df5d6d0fb89a574f83616b332b9b781328",
+      "train_n": 3640
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\서대문구_calendar_volume.pickle",
+      "sha256": "e2f24f09af6c2815d3560e9b7053ea957f33914bb27cd405a82544dfcaeb0bd4",
+      "train_n": 3640
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\서대문구_calendar.pickle",
+      "sha256": "8bdf2a0d0a94640529b6a5c11c29d2abe2005434ddcad919b1afa1372580d5fe",
+      "train_n": 3650
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\서대문구_calendar_interaction.pickle",
+      "sha256": "b2081efc60fe056fbe35a8e95ce132b0eb1089986be819750878e67ecb19fb49",
+      "train_n": 3650
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\서초구_calendar.pickle",
+      "sha256": "5f2fa222e3a505173bf79bc9472fba102601f2f1a90fdd6d358655886c83b508",
+      "train_n": 3640
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\서초구_calendar_volume.pickle",
+      "sha256": "6049f504f351e7c90fb4f512ee64f38b4970f82c526b8cac8cc510e19ff4a63f",
+      "train_n": 3640
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\서초구_calendar.pickle",
+      "sha256": "38efa9c7a94cd94e174446c0b7f0d4410d78c47c47dfa14b0e0fcf8ab5f183f6",
+      "train_n": 3650
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\서초구_calendar_interaction.pickle",
+      "sha256": "2984ec3c6053ba41bec777d2081ec4301c823ea41fdf06e3514e05225766b5c2",
+      "train_n": 3650
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\성동구_calendar.pickle",
+      "sha256": "9fc1447973019e2240aef752bd7de94923f9910b2857ca82348d430d2783da77",
+      "train_n": 3640
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\성동구_calendar_volume.pickle",
+      "sha256": "2f6774ef075721c20a541edd896d98d289e4606f7c7c9c9061e7b4c5e6f89613",
+      "train_n": 3640
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\성동구_calendar.pickle",
+      "sha256": "771d97cd5ea1c82049a8c4b1c15769545379e22435b3711d2063cfea918adcd1",
+      "train_n": 3650
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\성동구_calendar_interaction.pickle",
+      "sha256": "acbbc76606f1fd0b75cdf9ff9157f2e13a1517d7c82f09bb83070cec997e05e2",
+      "train_n": 3650
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\성북구_calendar.pickle",
+      "sha256": "3ba7acdd74a77f570b4b36c307d33cc4c6f5fc9258d8c9d3f0bad6a9cdf3bf86",
+      "train_n": 3640
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\성북구_calendar_volume.pickle",
+      "sha256": "7c6bb0ea8424635c65100b57653a6235cef8d59aedc4d4d64f5120e9433f051a",
+      "train_n": 3640
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\성북구_calendar.pickle",
+      "sha256": "a5df85c9c1296d1e35a82f5b72571d8f3bd1519fe5d2f59d8afa9b568265c396",
+      "train_n": 3650
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\성북구_calendar_interaction.pickle",
+      "sha256": "d287469fe68422adf5efa4daa085cc7a12df18440789f77c4c03e14722d069c2",
+      "train_n": 3650
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\송파구_calendar.pickle",
+      "sha256": "92be418e48faa598f8ce65342cddc8dfe3857d5fdcaa24ea3d7c5b505098c51b",
+      "train_n": 3640
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\송파구_calendar_volume.pickle",
+      "sha256": "771cce8892971f52f1535232eaa5f70be855cff150b8a1acae09d80b73933d98",
+      "train_n": 3640
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\송파구_calendar.pickle",
+      "sha256": "1c5b0904e4fbc217564baf7355e2ac6497a0d257a62938bf0faeef09412c351f",
+      "train_n": 3650
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\송파구_calendar_interaction.pickle",
+      "sha256": "8e2bf271e2b25b9583e98861b95376f03f2ef438aa04fa58519db81385764229",
+      "train_n": 3650
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\양천구_calendar.pickle",
+      "sha256": "7505e3ed04f2807339c0c85ea37ab447990d13edf11c294594206ab94fe9b0d5",
+      "train_n": 3640
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\양천구_calendar_volume.pickle",
+      "sha256": "ce4fa600151c2caaef9f54167ec01fab891354960ed105c9dc83e6a8845e565b",
+      "train_n": 3640
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\양천구_calendar.pickle",
+      "sha256": "4034532692a82b9e29a69d675be85686b50a338f09cf6d053275170d493f43d2",
+      "train_n": 3650
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\양천구_calendar_interaction.pickle",
+      "sha256": "1636c394d6fddbf546fe0dc54bb575a758fe0a98dc8f5086e63517b9e4162928",
+      "train_n": 3650
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\영등포구_calendar.pickle",
+      "sha256": "d8d2d670261e07e3b170d803f11978c05a79cbd81cd90673b7de3bbe9f63e9a8",
+      "train_n": 3640
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\영등포구_calendar_volume.pickle",
+      "sha256": "eec0485fd220edb1b43cdcd547b26328129b2d439a2c23c9f90458c3d3f24627",
+      "train_n": 3640
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\영등포구_calendar.pickle",
+      "sha256": "b52057e5e19279db886e8bfd3b48e417fc711136f9dbcb9f4c41c7c9e92cb7cd",
+      "train_n": 3650
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\영등포구_calendar_interaction.pickle",
+      "sha256": "dc2b97ec5aed165afe747dda4315848ce309f3a66b3c177561c26bd37e2ae79a",
+      "train_n": 3650
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\용산구_calendar.pickle",
+      "sha256": "3fd585a0a6f99d81eaffee88bd7d94e46e1bba2df25a9a1b393b78f111d86a6d",
+      "train_n": 3640
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\용산구_calendar_volume.pickle",
+      "sha256": "96f017c318b28577bac1d70f6bf0eb93fe698e7926d3199ab41c56eb2162b7a7",
+      "train_n": 3640
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\용산구_calendar.pickle",
+      "sha256": "41d66a107b74b037147c6e4cd0ee81f611eb614138f83b5cefb4dab0446d4f56",
+      "train_n": 3650
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\용산구_calendar_interaction.pickle",
+      "sha256": "3c162bb02d23eae7bb7d69a7650effaa42c89bf2381ca207cc95ca7da8c64e24",
+      "train_n": 3650
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\은평구_calendar.pickle",
+      "sha256": "1462fa6a6345b2842c7aa06bda3a941518ebe7104d49ae64c69cb6f763b5e3cb",
+      "train_n": 3640
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\은평구_calendar_volume.pickle",
+      "sha256": "670378a168112b87597448392748db2a408d75ca89360cc4e0f34518a6b1fb0e",
+      "train_n": 3640
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\은평구_calendar.pickle",
+      "sha256": "b41fffde2ca592d3b2030b54cb86154dc74cde10b7fddf1dc7941c62d5a93824",
+      "train_n": 3650
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\은평구_calendar_interaction.pickle",
+      "sha256": "c5340c23b10767786f05791e307d24e44e75a4de25b73a824278674b021f704b",
+      "train_n": 3650
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\종로구_calendar.pickle",
+      "sha256": "d85b44373b6834e248849cb2376d0f780ff7d81f1ce8fa81f9b30778277d446d",
+      "train_n": 3640
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\종로구_calendar_volume.pickle",
+      "sha256": "92b8b8ee940b35bb0f56e0ae3d597e825883549ca813c8f7a31daa40a5f025c4",
+      "train_n": 3640
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\종로구_calendar.pickle",
+      "sha256": "1446a370cdeeceecb8e6a43f1dc5c142f867edff475fefc69efea2e3918f0f2d",
+      "train_n": 3650
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\종로구_calendar_interaction.pickle",
+      "sha256": "4f8b28953b67856f17a7d6e7e78ade5bda6b14a153ff014d2da45b3ff293482e",
+      "train_n": 3650
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\중구_calendar.pickle",
+      "sha256": "236e95a60fa277280fb6687de2dcf0d079f1bd6ea8db6bc7626f076a30bb0509",
+      "train_n": 3640
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\중구_calendar_volume.pickle",
+      "sha256": "0b02e02aaa5d18c0db33ceeac09ac0c634b9512a2b159432ceb32162a50f24f1",
+      "train_n": 3640
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\중구_calendar.pickle",
+      "sha256": "c7234c5f4dc5ad65466e97951bb94bbf3170b02750d63ac12e0f0c0235ea059a",
+      "train_n": 3650
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\중구_calendar_interaction.pickle",
+      "sha256": "505190cf71f5dcef5bf45d9f87145e468b060262c076c9be717e228057c652c5",
+      "train_n": 3650
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_original",
+      "file": "prediction_models_2023\\중랑구_calendar.pickle",
+      "sha256": "288aadbb07a8779e959c0efdf2a2960e9b8a95c280610d837448cb5ddcabc5ad",
+      "train_n": 3640
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_volume",
+      "file": "prediction_models_2023\\중랑구_calendar_volume.pickle",
+      "sha256": "ef60cdf3e48a2dcc8b2246553441bafe0a4942d6f1c6e84329834e69711968cb",
+      "train_n": 3640
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_full",
+      "file": "prediction_interaction_models_2023\\중랑구_calendar.pickle",
+      "sha256": "464721547118907fa8a789814a336b4dcb262d942457c6358668b7c208070257",
+      "train_n": 3650
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_interaction",
+      "file": "prediction_interaction_models_2023\\중랑구_calendar_interaction.pickle",
+      "sha256": "3f4adcbbd0e05663ee8592293649a4ba39f1b0487e4f8326831c3ebe70619b36",
+      "train_n": 3650
+    }
+  ],
+  "notes": [
+    "모든 모델에 동일한 관측치 적용. 물량 불확실일 2022-09-10 제외.",
+    "저장된 모델의 계수를 고정해 사용하며 재학습하지 않는다.",
+    "calendar_original/volume 및 hour_mean은 2023년 91,000행 기반. calendar_full/interaction은 91,250행 기반.",
+    "상호작용 효과는 동일 학습 표본인 calendar_full과 비교한다.",
+    "전체 R2는 구 사이 평균 차이도 포함한다. 구별 지표와 함께 해석한다.",
+    "물량 모델은 실제 당일 물량을 안다는 조건의 평가다.",
+    "이후 연도 예측 검증이 아니라 과거의 다른 연도에 대한 적용 평가다.",
+    "비교표 delta는 해당 모델에서 calendar_full을 뺀 값이다. MAE/RMSE 음수 및 R2 양수가 개선이다."
+  ]
+}

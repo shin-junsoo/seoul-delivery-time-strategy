@@ -1,0 +1,421 @@
+{
+  "train_year": 2023,
+  "source": "prediction_gu_hour_2023.csv",
+  "source_sha256": "e0ba62e069a888188c046176cb36fbbfa92505c00cfbf86f32c0bd6cc6e43720",
+  "rows_input": 91250,
+  "rows_used": 91000,
+  "rows_excluded": 250,
+  "districts": 25,
+  "statsmodels_version": "0.15.0",
+  "baseline": "구별·시간대별 2023년 학습 평균",
+  "models": [
+    {
+      "gu": "강남구",
+      "model": "calendar",
+      "file": "강남구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "강남구",
+      "model": "calendar_volume",
+      "file": "강남구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar",
+      "file": "강동구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_volume",
+      "file": "강동구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar",
+      "file": "강북구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_volume",
+      "file": "강북구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar",
+      "file": "강서구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_volume",
+      "file": "강서구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar",
+      "file": "관악구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_volume",
+      "file": "관악구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar",
+      "file": "광진구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_volume",
+      "file": "광진구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar",
+      "file": "구로구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_volume",
+      "file": "구로구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar",
+      "file": "금천구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_volume",
+      "file": "금천구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar",
+      "file": "노원구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_volume",
+      "file": "노원구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar",
+      "file": "도봉구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_volume",
+      "file": "도봉구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar",
+      "file": "동대문구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_volume",
+      "file": "동대문구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar",
+      "file": "동작구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_volume",
+      "file": "동작구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar",
+      "file": "마포구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_volume",
+      "file": "마포구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar",
+      "file": "서대문구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_volume",
+      "file": "서대문구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar",
+      "file": "서초구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_volume",
+      "file": "서초구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar",
+      "file": "성동구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_volume",
+      "file": "성동구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar",
+      "file": "성북구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_volume",
+      "file": "성북구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar",
+      "file": "송파구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_volume",
+      "file": "송파구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar",
+      "file": "양천구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_volume",
+      "file": "양천구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar",
+      "file": "영등포구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_volume",
+      "file": "영등포구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar",
+      "file": "용산구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_volume",
+      "file": "용산구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar",
+      "file": "은평구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_volume",
+      "file": "은평구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar",
+      "file": "종로구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_volume",
+      "file": "종로구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "중구",
+      "model": "calendar",
+      "file": "중구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_volume",
+      "file": "중구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar",
+      "file": "중랑구_calendar.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "n": 3640,
+      "parameters": 30
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_volume",
+      "file": "중랑구_calendar_volume.pickle",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol + vol1",
+      "n": 3640,
+      "parameters": 31
+    }
+  ],
+  "notes": [
+    "모든 지표는 학습 성능이며 별도 연도 예측 성능이 아니다.",
+    "2022년 데이터는 학습·모델 선택·평가에 사용하지 않았다.",
+    "ALL R2는 전체 행 기준이며 구 사이 평균 차이도 포함한다. 구별 R2를 함께 확인한다.",
+    "물량은 실제 당일 구별 일 물량이다. 시간대별 물량이 아니다.",
+    "OLS 점예측용 모델이며 p값·신뢰구간의 독립 오차 가정을 주장하지 않는다.",
+    "시간대·요일 효과는 가산적이며 상호작용은 포함하지 않는다."
+  ]
+}

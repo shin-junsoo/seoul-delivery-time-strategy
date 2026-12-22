@@ -1,0 +1,41 @@
+{
+  "join": {
+    "speed_rows": 9125,
+    "vol_rows": 9117,
+    "dropped": 8
+  },
+  "scenarios": {
+    "S1 누락=0 채움": {
+      "n_obs": 9125,
+      "n_sig_raw_p05": 1,
+      "n_sig_holm_p05": 0,
+      "n_sig_BH_p05": 0,
+      "n_positive_coef": 25,
+      "min_p": 0.0033580902346424385,
+      "min_p_holm": 0.08395225586606096,
+      "min_p_BH": 0.08395225586606096
+    },
+    "S2 누락 제외": {
+      "n_obs": 9117,
+      "n_sig_raw_p05": 1,
+      "n_sig_holm_p05": 0,
+      "n_sig_BH_p05": 0,
+      "n_positive_coef": 22,
+      "min_p": 0.02476241139867574,
+      "min_p_holm": 0.6190602849668935,
+      "min_p_BH": 0.5147481624315807
+    },
+    "S3 1/22 전체 제외(기본)": {
+      "n_obs": 9100,
+      "n_sig_raw_p05": 1,
+      "n_sig_holm_p05": 0,
+      "n_sig_BH_p05": 0,
+      "n_positive_coef": 21,
+      "min_p": 0.02476241139867574,
+      "min_p_holm": 0.6190602849668935,
+      "min_p_BH": 0.6190602849668935
+    }
+  },
+  "n_gu": 25,
+  "n_expected_false_positive_p05_if_all_null": 1.25
+}

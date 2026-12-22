@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 원천 데이터 (약 710MB) - scripts/01_download.py, 02_to_parquet.py 로 재생성
+# 단, 자치구 경계(geo, 1.2MB)는 앱 지도에 필요하므로 기록에 남긴다
+data/raw/*
+!data/raw/geo/
+
+# 예측 모델 pickle (약 1.6GB) - scripts/10_train_prediction.py 로 재생성
+# manifest.json, *_hour_mean.csv 같은 작은 파일은 기록에 남긴다
+data/processed/prediction_*models_*/*.pickle
+
+# 큰 예측 자료·결과 csv (각 7~24MB) - scripts/09~12 로 재생성
+data/processed/prediction_gu_hour_2022.csv
+data/processed/prediction_gu_hour_2023.csv
+data/processed/prediction_gu_hour_2022_24h.csv
+data/processed/prediction_gu_hour_2023_24h.csv
+data/processed/prediction_train_fitted_2023.csv
+data/processed/prediction_interaction_fitted_2023.csv
+data/processed/prediction_interaction_fitted_2023_24h.csv
+data/processed/prediction_test_predictions_2022.csv
+data/processed/prediction_test_predictions_2022_24h.csv
+
+# 편집기·OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.streamlit/secrets.toml

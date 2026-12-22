@@ -1,0 +1,26 @@
+{
+  "gap_rank_spearman_month_vs_year": {
+    "min": 0.7653846153846153,
+    "mean": 0.9220512820512821,
+    "max": 0.9761538461538461
+  },
+  "gap_rank_spearman_2023_vs_2024-10": 0.9461538461538461,
+  "gap_monthly_std_mean_pp": 3.0077466465665132,
+  "work_worst_hour_counts_2023": {
+    "18": 23,
+    "9": 2
+  },
+  "vol_2023_total": 309723575,
+  "vol_from_seoul_share_pct": 20.299764071882485,
+  "vol_seoul_origin_in_sido": 62873155,
+  "vol_seoulgu_dataset_total": 62524957,
+  "vol_seoul_overlap_ratio": 1.005568944253732,
+  "join_n_days": 365,
+  "join_corr_all": 0.5720049932285266,
+  "join_corr_weekday_trim": -0.29620892184518394,
+  "join_corr_dow_controlled": -0.032947754475038976,
+  "join_slope_min_per_100k": -0.01303767304262691,
+  "join_corr_gu_dow_controlled": 0.07235659200413204,
+  "priority_median_gap": 15.781788637239158,
+  "priority_median_share": 3.9074697494370585
+}

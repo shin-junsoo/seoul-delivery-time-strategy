@@ -1,0 +1,17 @@
+{
+  "n": 365,
+  "durbin_watson_M3": 1.278733313651648,
+  "ljungbox_lag7_p_M3": 2.4955908470116216e-10,
+  "resid_lag1_autocorr_M3": 0.3553775897521902,
+  "vol10_std": 5.470016319604255,
+  "vol10_residual_std_after_calendar": 1.6758037027081767,
+  "vol10_share_explained_by_calendar": 0.9061424859213413,
+  "hol_coef_M3": -2.441171285871651,
+  "pre_hol_coef_M3": 1.0702899536815471,
+  "post_hol_coef_M3": -0.6106533424287109,
+  "cost_mean": 29.42192019778097,
+  "cost_std": 1.5917326036097506,
+  "n_hol": 18,
+  "n_pre": 10,
+  "n_post": 10
+}

@@ -1,0 +1,418 @@
+{
+  "year": 2023,
+  "source": "prediction_gu_hour_2023.csv",
+  "source_sha256": "e0ba62e069a888188c046176cb36fbbfa92505c00cfbf86f32c0bd6cc6e43720",
+  "rows_input": 91250,
+  "rows_used": 91250,
+  "rows_excluded": 0,
+  "models": [
+    {
+      "gu": "강남구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강남구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "강남구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강남구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강동구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "강동구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강동구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강북구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "강북구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강북구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강서구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "강서구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "강서구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "관악구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "관악구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "관악구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "광진구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "광진구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "광진구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "구로구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "구로구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "구로구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "금천구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "금천구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "금천구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "노원구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "노원구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "노원구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "도봉구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "도봉구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "도봉구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "동대문구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "동대문구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "동대문구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "동작구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "동작구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "동작구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "마포구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "마포구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "마포구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "서대문구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "서대문구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "서대문구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "서초구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "서초구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "서초구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "성동구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "성동구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "성동구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "성북구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "성북구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "성북구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "송파구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "송파구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "송파구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "양천구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "양천구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "양천구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "영등포구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "영등포구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "영등포구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "용산구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "용산구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "용산구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "은평구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "은평구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "은평구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "종로구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "종로구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "종로구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "중구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "중구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "중구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "중구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar",
+      "formula": "cost ~ C(h) + C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "중랑구_calendar.pickle",
+      "n": 3650,
+      "parameters": 30
+    },
+    {
+      "gu": "중랑구",
+      "model": "calendar_interaction",
+      "formula": "cost ~ C(h) * C(dow) + C(month) + hol + pre_hol + post_hol",
+      "file": "중랑구_calendar_interaction.pickle",
+      "n": 3650,
+      "parameters": 84
+    }
+  ],
+  "notes": [
+    "물량은 설명변수·행 선택 모두에 사용하지 않는다. 2023-01-22도 포함한다.",
+    "가산 달력 모델도 같은 전체 유효 교통 자료로 재학습해 비교한다.",
+    "기존 10번 결과는 1/22 제외 자료이므로 이 결과와 표본이 다르다.",
+    "모든 성능은 학습 자료 기준이며 2022년은 사용하지 않았다.",
+    "전체 R2에는 구 사이 평균 차이가 포함된다.",
+    "p값이나 독립 오차 가정에 기반한 유의성 판단은 제공하지 않는다."
+  ]
+}
