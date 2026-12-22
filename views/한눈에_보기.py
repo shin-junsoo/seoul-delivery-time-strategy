@@ -55,7 +55,8 @@ top_out = clusters[~clusters["취약구포함"]]
 
 
 def span(h):
-    return f"{h - 1:02d}~{h:02d}시"
+    # 전각 물결(app.py hl 과 동일): 반각 ~ 두 개가 한 문장에 있으면 마크다운 취소선으로 렌더링됨
+    return f"{h - 1:02d}～{h:02d}시"
 
 
 def work_window(gu):
@@ -262,7 +263,7 @@ with st.container(border=True, key="overview_sim"):
                          array=[h - v for h, v in zip(hi, vals)], arrayminus=[v - l for l, v in zip(lo, vals)]),
             hovertemplate="%{x}<br>기준 시나리오 %{y:+.1f}%<extra></extra>"))
         fig.add_hline(y=0, line_color="gray", line_width=1)
-        fig.update_yaxes(title="주행시간 변화(%) · 음수 = 단축")
+        fig.update_yaxes(title="변화(%) · 음수=단축")
         st.plotly_chart(chart_style(fig, 290), width="stretch", config=PLOT)
         st.caption(f"막대: 기준 시나리오(구 4개·하루 80건·건당 3분). 세로선: 현실적 가정 {len(real)}개 조합의 범위 "
                    f"(6시 {real['s6'].min():+.0f}~{real['s6'].max():+.0f}%, 13시 {real['s13'].min():+.0f}~{real['s13'].max():+.0f}%).")
