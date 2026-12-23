@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -r requirements.txt
+      # tests/test_pipeline.py (15개)는 저장소에 없는 원천 데이터(data/raw)와 대조하므로 로컬에서만 실행한다
+      - name: 저장소 자료만으로 가능한 테스트
+        run: |
+          failed=0
+          for t in test_sim_core test_regression test_regression_gu test_prediction_connection; do
+            echo "== $t"
+            python -m unittest discover -s tests -p "$t.py" -v || failed=1
+          done
+          exit $failed

@@ -1,5 +1,7 @@
 # 서울 배송 시간대 전략
 
+[![tests](https://github.com/shin-junsoo/seoul-delivery-time-strategy/actions/workflows/tests.yml/badge.svg)](https://github.com/shin-junsoo/seoul-delivery-time-strategy/actions/workflows/tests.yml)
+
 **▶ 앱 바로 보기: https://seoul-delivery-time-strategy.streamlit.app**
 
 ![한눈에 보기 화면: 핵심 지표, 시간대별 이동시간, 구별 시간대 격차](docs/images/overview.png)
@@ -81,7 +83,7 @@ delivery_insight_v2/
 │   ├─ 12_test_prediction_24h.py    01~24시 모델을 2022년으로 평가, 업무시간 모델과 동일 표본 비교
 │   ├─ 13_order_start_effect.py     방문 순서와 출발 시각 효과 분리 비교 (구 수별)
 │   └─ regress_lib.py         회귀 도우미(OLS + HAC)
-├─ tests/                 단위 테스트 5개 파일, 68개
+├─ tests/                 단위 테스트 5개 파일, 69개
 └─ data/
     ├─ raw/               원천 데이터 (속도 parquet 2022-01~2023-12 + 2024-10, 생활물류 csv 2022~2023, 경계 GeoJSON, CJ 샘플)
     └─ processed/         분석 결과 표와 예측 모델 (앱이 읽는 파일)
@@ -162,14 +164,17 @@ python scripts/12_test_prediction_24h.py   # 11 결과(업무시간 모델 예�
 ## 테스트
 
 ```bash
-python -m unittest discover -s tests -v     # 68개, 약 7초 (data/raw 와 data/processed 필요)
+python -m unittest discover -s tests -v     # 69개, 약 7초 (data/raw 와 data/processed 필요)
 ```
 
 - `tests/test_sim_core.py` (21개): 시뮬레이터 검증(속도 균일 시 효과 0, 손계산 일치, 시간 의존 비용 반영, 구현 불변식)
 - `tests/test_pipeline.py` (15개): 집계 결과를 원본에서 직접 다시 계산한 값과 대조(생활물류 중복 합산 감지 포함)
 - `tests/test_regression.py` (15개): 휴일·연휴 직전·직후 달력 정의, 회귀 함수가 진짜 계수를 복원하는지
 - `tests/test_regression_gu.py` (14개): 구별 회귀(08). 자료 결합과 누락 8건, 1월 22일 시나리오(S1\~S3) 관측 수, 입력 순서 무관성, Holm·BH 보정 성질, 구별 계수 복원
-- `tests/test_prediction_connection.py` (3개): 날짜별 예측과 시뮬레이터 연결, 미래 달력, 자정 경계 처리
+- `tests/test_prediction_connection.py` (4개): 날짜별 예측과 시뮬레이터 연결, 미래 달력, 자정 경계 처리
+
+GitHub Actions(`.github/workflows/tests.yml`)가 `main`에 푸시할 때마다 `test_pipeline.py`를 뺀 4개 파일(54개, 이 중 2개는 큰 모델·예측 파일이 없어 건너뜀)을 자동 실행합니다.
+원본 데이터와 대조하는 `test_pipeline.py`(15개)는 원천 데이터가 저장소에 없어 로컬에서만 실행합니다.
 
 테스트는 **구현이 의도한 모델대로 동작하는지**를 검증합니다. 모델이 현실과 맞는지(외부 타당성)는 검증하지 않았습니다(REPORT.md 5.9절, 7절).
 
