@@ -110,6 +110,11 @@ def period_label(p):
 # ----------------------------------------------------------------- 사이드바
 PAGES = ["1. 시간대·구별 지체", "2. 12개월 재현성", "3. 도로유형·평일/주말",
          "4. 택배 물량 vs 속도", "5. 우선 대응 구", "6. 배송 순회 시뮬레이터", "7. 데이터·방법·한계"]
+# 바로가기 링크: 주소 뒤에 ?view=predict 를 붙이면 날짜별 예측 시뮬레이터를 예시 조건으로 연다 (포트폴리오 PPT 8페이지 예시)
+if "page" not in st.session_state and st.query_params.get("view") == "predict":
+    st.session_state["page"] = PAGES[5]
+    st.session_state["predict_link"] = True
+PREDICT_LINK = st.session_state.get("predict_link", False)
 page = st.sidebar.radio("메뉴", ["한눈에 보기"] + PAGES, key="page")
 st.sidebar.caption("분석 기준: 서울시 TOPIS 도로별 일자별 통행속도(링크 5천여 개), 평일·공휴일 제외, 도시고속도로 제외. "
                    "10km당 이동시간은 도로 통행속도를 이용해 10km 이동에 걸리는 시간으로 환산한 값입니다. 값이 클수록 느립니다.")
@@ -387,10 +392,10 @@ elif page == PAGES[5]:
     st.warning("**검증 수준** — 계산이 모델대로 동작하는지는 테스트(시뮬레이터 21개, 날짜별 예측 연결 3개)로 확인했습니다. 그러나 모델의 가정(하루 건수, 건당 정차 시간, "
                "구 순회 구조, 구 내 주행거리 근사)은 **실제 배송 데이터로 검증되지 않았습니다.** "
                "교통 예측을 사용하더라도 실제 배송 완료시간을 보장하지 않습니다. 분·% 값은 *조건을 바꿨을 때의 상대 비교*로 해석하세요.", icon="⚠️")
-    traffic_mode = st.radio("교통 정보", ["과거 평균", "날짜별 모델 예측"], horizontal=True)
+    traffic_mode = st.radio("교통 정보", ["과거 평균", "날짜별 모델 예측"], index=int(PREDICT_LINK), horizontal=True)
     compare_enabled = False
     if traffic_mode == "날짜별 모델 예측":
-        target_date = st.date_input("예측 대상 날짜", value=dt.date(2027, 1, 4),
+        target_date = st.date_input("예측 대상 날짜", value=dt.date(2027, 3, 5) if PREDICT_LINK else dt.date(2027, 1, 4),
                                     min_value=dt.date(2022, 1, 1), max_value=dt.date(2030, 12, 31))
         compare_enabled = st.checkbox("다른 날짜와 배송시간 비교")
         if compare_enabled:
@@ -409,7 +414,8 @@ elif page == PAGES[5]:
         st.caption("2023년 평일·공휴일 제외 평균 교통을 사용합니다.")
     c1, c2 = st.columns([2, 1])
     with c1:
-        sel = st.multiselect("순회할 구 (2~5개)", w.names, default=["강남구", "서초구", "송파구", "강동구"], max_selections=5)
+        sel = st.multiselect("순회할 구 (2~5개)", w.names, max_selections=5,
+                             default=["서초구", "강남구", "송파구", "성동구"] if PREDICT_LINK else ["강남구", "서초구", "송파구", "강동구"])
     with c2:
         start = st.select_slider("시작 시각", options=[h / 2 for h in range(10, 29)], value=9.0,
                                  format_func=clock_label)
